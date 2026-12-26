@@ -424,8 +424,9 @@ D.puente = root => {
 const SUN = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>';
 const MOON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg>';
 const themeSwitch = el => { if (el.previousElementSibling && el.previousElementSibling.classList.contains("tsw")) return;
-  const w = document.createElement("div"); w.className = "tsw"; w.setAttribute("role", "group"); w.setAttribute("aria-label", "Colours of the interface below");
-  w.innerHTML = `<button type="button" data-t="light" aria-pressed="true">${SUN}Light</button><button type="button" data-t="dark" aria-pressed="false">${MOON}Dark</button>`;
+  const pt = document.documentElement.lang.startsWith("pt");   // the switch belongs to the page, so it follows the page's language
+  const w = document.createElement("div"); w.className = "tsw"; w.setAttribute("role", "group"); w.setAttribute("aria-label", pt ? "Cores da interface abaixo" : "Colours of the interface below");
+  w.innerHTML = `<button type="button" data-t="light" aria-pressed="true">${SUN}${pt ? "Claro" : "Light"}</button><button type="button" data-t="dark" aria-pressed="false">${MOON}${pt ? "Escuro" : "Dark"}</button>`;
   w.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const dark = b.dataset.t === "dark";
     el.classList.toggle("is-dark", dark); w.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String((x.dataset.t === "dark") === dark))); });
   el.before(w); };

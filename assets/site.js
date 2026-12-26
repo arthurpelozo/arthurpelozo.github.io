@@ -1,5 +1,6 @@
 /* Page behaviour: animated hero field, active section in the nav, active heading in case-page contents. */
 {
+  const A = new URL(".", document.currentScript.src).href;   // assets/, wherever the page sits
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
@@ -75,8 +76,9 @@
   const run = el => {
     const raw = el.dataset.count, m = raw.match(/^([+~]?)([\d,]+)(.*)$/); if (!m) return;
     const target = +m[2].replace(/,/g, ""), t0 = performance.now(), dur = 1400 + Math.min(800, target/4);
-    const fmt = v => m[1] + Math.round(v).toLocaleString("en-US") + m[3];
-    const step = t => { const k = Math.min(1, (t - t0)/dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(target*e); if (k < 1) requestAnimationFrame(step); else el.textContent = raw; };
+    const end = el.textContent, loc = document.documentElement.lang.startsWith("pt") ? "pt-BR" : "en-US";   // the Portuguese pages write 3.100, not 3,100
+    const fmt = v => m[1] + Math.round(v).toLocaleString(loc) + m[3];
+    const step = t => { const k = Math.min(1, (t - t0)/dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(target*e); if (k < 1) requestAnimationFrame(step); else el.textContent = end; };
     requestAnimationFrame(step);
   };
   if (!reduce && counters.length){
@@ -99,7 +101,7 @@
 
   /* --- the platforms of Crivo and Puente load only when someone gets near them --- */
   const chain = (base, files) => files.reduce((p, f) => p.then(() => new Promise((ok, no) => { const s = document.createElement("script"); s.src = `${base}${f}.js`; s.onload = ok; s.onerror = no; document.head.append(s); })), Promise.resolve());
-  [["[data-portal]", "../assets/crivo/", ["rules", "engine", "data", "content", "portal", "student", "teacher"], e => CrivoPortal.mount(e, {lang: "en"})],
-   ["[data-puente]", "../assets/puente/", ["data", "record", "cases", "platform", "public", "desk"], e => PuentePlatform.mount(e, {lang: "en"})]].forEach(([sel, base, files, mount]) => { const e = document.querySelector(sel); if (!e) return;
+  [["[data-portal]", A + "crivo/", ["rules", "engine", "data", "content", "portal", "student", "teacher"], e => CrivoPortal.mount(e, {lang: "en"})],
+   ["[data-puente]", A + "puente/", ["data", "record", "cases", "platform", "public", "desk"], e => PuentePlatform.mount(e, {lang: "en"})]].forEach(([sel, base, files, mount]) => { const e = document.querySelector(sel); if (!e) return;
     const io = new IntersectionObserver(es => { if (!es.some(x => x.isIntersecting)) return; io.disconnect(); chain(base, files).then(() => mount(e)); }, {rootMargin: "500px 0px"}); io.observe(e); });
 }

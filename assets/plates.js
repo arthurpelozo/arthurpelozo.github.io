@@ -1,5 +1,6 @@
 /* Research figures. Every number comes from the studies (figdata.js) or is written here next to its source. */
 (() => {
+  const A = new URL(".", document.currentScript.src).href;   // assets/, wherever the page sits
   const {add, alpha, mix, clamp, step, out, lerp, rng} = Fig, D = globalThis.FIGDATA, load = s => { const i = new Image(); i.src = s; return i; }, sg = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
 
   /* a: lines of 799 galaxies; b: 65 with a direct temperature; c: the same 799 with nitrogen free and tied to oxygen */
@@ -21,7 +22,7 @@
   }});
 
   /* the eight sections, regions filled from front to back; dark and light come from the study's own figure */
-  const B = {}; add("brain", {loop: 15, still: 9, ready(done){ ["lines", "dark", "light"].forEach(n => { B[n] = load(`assets/img/ibl-${n}.png`); B[n].onload = done; }); }, draw(g){
+  const B = {}; add("brain", {loop: 15, still: 9, ready(done){ ["lines", "dark", "light"].forEach(n => { B[n] = load(`${A}img/ibl-${n}.png`); B[n].onload = done; }); }, draw(g){
     const {c, t, p, w, h} = g; if (!["lines", "dark", "light"].every(n => B[n].complete && B[n].naturalWidth)) return;
     const narrow = w < 640, cols = w < 380 ? 2 : narrow ? 3 : 4, rows = Math.ceil(8/cols), SW = B.lines.naturalWidth/4, SH = B.lines.naturalHeight/2, cw = w/cols, ch = Math.min((h - 30)/rows, cw*SH/SW*1.02), names = {1: "Striatum", 3: "Thalamus", 5: "Midbrain"}; let hov = -1;
     if (g.ptr) hov = Math.floor(g.ptr.y/ch)*cols + Math.floor(g.ptr.x/cw); if (hov > 7) hov = -1;
@@ -79,7 +80,7 @@
   }});
 
   /* one cell of the group's own microscope, widefield and structured illumination */
-  const T = {}; add("cellpair", {loop: 12, still: 3, fade: false, again: false, ready(done){ T.a = load("assets/img/tia1-widefield.jpg"); T.b = load("assets/img/tia1-sim.jpg"); T.a.onload = T.b.onload = done; }, draw(g){
+  const T = {}; add("cellpair", {loop: 12, still: 3, fade: false, again: false, ready(done){ T.a = load(A + "img/tia1-widefield.jpg"); T.b = load(A + "img/tia1-sim.jpg"); T.a.onload = T.b.onload = done; }, draw(g){
     const {c, t, w, h} = g; if (!(T.a.complete && T.b.complete && T.a.naturalWidth && T.b.naturalWidth)) return;
     const S = Math.max(w, h)*(1.02 + .02*Math.sin(t/12*6.2832)), ox = (w - S)/2, oy = (h - S)/2 - S*.04, x = g.ptr ? clamp(g.ptr.x, 6, w - 6) : w*(.5 - .42*Math.sin(t/12*6.2832)); c.drawImage(T.a, ox, oy, S, S); g.clip(x, 0, w - x, h, () => c.drawImage(T.b, ox, oy, S, S)); c.fillStyle = "#fff"; c.fillRect(x - 1, 0, 2, h);
     g.fade(clamp((x - 70)/60), () => g.text("Widefield", 14, h - 16, {c: "#fff", w: 500, s: 14})); g.fade(clamp((w - x - 90)/60), () => g.text("SR-SIM", w - 14, h - 16, {c: "#fff", w: 500, s: 14, a: "right"}));

@@ -311,7 +311,7 @@ footer.site .big{font-family:var(--serif); font-size:1.5rem}
 .track li{flex:1; position:relative; padding-top:1.1rem; font-size:.8rem; color:var(--faint); line-height:1.3}
 .track li::before{content:""; position:absolute; left:0; right:0; top:.32rem; height:2px; background:var(--line2)}
 .track li::after{content:""; position:absolute; left:0; top:0; width:.7rem; height:.7rem; border-radius:50%; background:var(--bg2); border:2px solid var(--line2)}
-.track li span{display:block; padding-right:.4rem}
+.track li span{display:block; padding-right:.4rem; hyphens:auto; overflow-wrap:anywhere}
 .track li.done{color:var(--muted)}
 .track li.done::before, .track li.done::after{background:var(--c); border-color:var(--c)}
 .track li.now{color:var(--ink); font-weight:600}
@@ -1330,12 +1330,13 @@ a.oc:hover{transform:translateY(-4px); border-color:color-mix(in srgb,var(--c) 5
 .res-lead .say a{color:#fff; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--hot) 55%, transparent); text-decoration-thickness:1px; text-underline-offset:.24em; transition:text-decoration-color .2s}
 .res-lead .say a:hover{text-decoration-color:var(--hot)}
 .res{list-style:none; margin:5.6rem 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr))}
-.res li{margin:0; border-top:1px solid rgba(233,236,250,.18)}
+.res li{margin:0; border-top:1px solid rgba(233,236,250,.18); container-type:inline-size}
 .res li:nth-child(n+5){margin-top:2.6rem}
 .res a{position:relative; display:block; height:100%; padding:1.5rem 2.2rem 0 0}
 .res a::before{content:""; position:absolute; left:0; top:-1px; width:100%; height:1px; background:var(--hot); transform:scaleX(0); transform-origin:left; transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .res a:hover::before, .res a:focus-visible::before{transform:scaleX(1)}
 .res .rn{font-size:clamp(2.7rem,4.1vw,3.7rem)}
+html[lang=pt-BR] .res .rn{font-size:min(clamp(2.7rem,4.1vw,3.7rem), calc((100cqi - 2.2rem) / 4.9))}   /* US$ 40 mi+ and R$ 250 mil+ are longer than their English forms */
 .res b{display:block; font-family:var(--serif); font-weight:400; font-size:1.3rem; line-height:1.25; margin:.7rem 0 .3rem}
 .res .det{display:block; font-size:.93rem; line-height:1.5; color:var(--soft); text-wrap:pretty}
 @media (max-width:72rem){
@@ -1354,7 +1355,7 @@ a.oc:hover{transform:translateY(-4px); border-color:color-mix(in srgb,var(--c) 5
   .res{grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:3.4rem}
   .res li:nth-child(n+3){margin-top:2rem}
   .res a{padding:1.1rem 1rem 0 0}
-  .res .rn{font-size:clamp(2.1rem,10vw,3.2rem)}
+  .res .rn, html[lang=pt-BR] .res .rn{font-size:min(clamp(2.1rem,10vw,3.2rem), calc((100cqi - 1rem) / 4.9))}
   .res b{font-size:1.16rem}
 }
 
@@ -1539,10 +1540,17 @@ a.oc:hover{transform:translateY(-4px); border-color:color-mix(in srgb,var(--c) 5
 .lay td span{display:block; font-size:.88rem; margin-top:.25rem; color:var(--muted)} .lay td span::before{content:""; display:inline-block; width:.6rem; height:.6rem; border-radius:50%; margin-right:.45rem; border:2px solid var(--c); box-sizing:border-box} .lay td .yes::before{background:var(--c)} .lay td .no{color:var(--ink)} .lay td .unknown::before{border-style:dotted}
 .lay.tiers td:last-child, .lay.prom td:last-child{white-space:nowrap; padding-right:0} .lay.prom td:first-child{font-weight:500; width:40%} .lay.prom b{color:var(--c)}
 @media (max-width:44rem){ .lay{min-width:0; display:block} .lay thead{display:none} .lay tbody, .lay tr, .lay tbody th, .lay td{display:block; width:auto; border:0; padding:0} .lay tr{padding:.85rem 0; border-bottom:1px solid var(--line)} .lay tbody th{margin-bottom:.25rem} .lay td{margin-top:.3rem} .lay td[data-l]::before{content:attr(data-l) ": "; color:var(--muted); font-size:.88rem} .lay.prom td:first-child{width:auto} .lay td span{display:inline; margin-left:.6rem} }
-.see{white-space:nowrap; font-weight:500; color:var(--c); text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--c) 40%,transparent); text-underline-offset:.2em} .see:hover{text-decoration-color:currentColor}
+.see{white-space:nowrap; font-weight:500; overflow-wrap:anywhere; color:var(--c); text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--c) 40%,transparent); text-underline-offset:.2em} .see:hover{text-decoration-color:currentColor}
 .pj .p-rep{--j:#b0459a}.pj .p-rev{--j:var(--ink)}.pj .p-law{--j:#0b6e80}.pj .p-sys{--j:var(--c)} .pj .p-sys::before{background:var(--bg); box-shadow:inset 0 0 0 4px var(--j)}
 @media (prefers-color-scheme:dark){ :root:not([data-theme=light]) .pj .p-rep{--j:#ef9add} :root:not([data-theme=light]) .pj .p-law{--j:#6cc6d6} } :root[data-theme=dark] .pj .p-rep{--j:#ef9add} :root[data-theme=dark] .pj .p-law{--j:#6cc6d6}
 .crit{margin:1.5rem 0 1.7rem} .crit > div{display:flex; gap:3px; height:3.2rem} .crit i{display:flex; align-items:center; padding-left:.8rem; font-style:normal; color:var(--bg); background:var(--c)} .crit i b{font-weight:600; font-size:1.15rem} .crit .b{--o:62%} .crit .c{--o:0%} .crit i.b{background:color-mix(in srgb,var(--c) 45%,var(--bg)); color:var(--ink)} .crit i.c{background:color-mix(in srgb,var(--c) 14%,var(--bg)); color:var(--ink)} .crit i.d{background:none; box-shadow:inset 0 0 0 1px var(--line2); color:var(--ink)}
 .crit figcaption{display:flex; flex-wrap:wrap; gap:.3rem 1.5rem; margin-top:.75rem; font-size:.9rem; color:var(--muted)} .crit figcaption span::before{content:""; display:inline-block; width:.75rem; height:.75rem; margin-right:.45rem; vertical-align:-.05rem; background:var(--c)} .crit figcaption .b::before{background:color-mix(in srgb,var(--c) 45%,var(--bg))} .crit figcaption .c::before{background:color-mix(in srgb,var(--c) 14%,var(--bg))} .crit figcaption .d::before{background:none; box-shadow:inset 0 0 0 1px var(--line2)}
 .pf-puente{height:min(56rem,90vh); background:#f3f5f6}
 @media (max-width:48rem){.pf-puente{height:auto; --h:44rem}}
+/* language switch beside the contact button */
+.nav .wrap > ul{margin-inline:auto}   /* the sections stay centred; the language switch sits beside the contact button */
+.nav .lang{flex:none; font-size:.82rem; font-weight:600; letter-spacing:.04em; color:var(--ink); text-decoration:none; padding:.42rem .62rem; border:1px solid var(--line2); border-radius:999px; margin-right:-.55rem}
+.nav .lang:hover{border-color:var(--ink)}
+@media (max-width:52rem){ .nav .lang{margin-right:0} }
+
+@media (max-width:30rem){ .see{white-space:normal} }   /* long link labels wrap on phones */

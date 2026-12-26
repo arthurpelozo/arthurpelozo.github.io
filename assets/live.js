@@ -1,5 +1,6 @@
 /* The two projects whose interface is the project: the card shows it working. The full interface is on the project's page. */
 (() => {
+  const A = new URL(".", document.currentScript.src).href;   // assets/, wherever the page sits
   const host = [...document.querySelectorAll(".live")]; if (!host.length) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, wait = ms => new Promise(r => setTimeout(r, ms));
   const load = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
@@ -17,8 +18,8 @@
     cur.hidden = true; return v => { if (v) perform(); else { turn++; cur.hidden = true; } };
   }
   host.forEach(el => { let play = null, seen = false; el.inert = true;
-    const start = async () => { if (el.dataset.demo === "crivo"){ for (const f of ["rules", "engine", "data", "content", "portal", "student", "teacher", "tour"]) await load(`assets/crivo/${f}.js`); const d = document.createElement("div"); d.className = "lv-tour"; el.append(d); CrivoPortal.tour(d, {width: el.clientWidth < 560 ? 720 : 1180, lang: "en"}); }
-      else { if (!globalThis.Dash) await load("assets/dashboards.js"); play = dash(el, el.dataset.demo); if (seen && !reduce) play(true); } };
+    const start = async () => { if (el.dataset.demo === "crivo"){ for (const f of ["rules", "engine", "data", "content", "portal", "student", "teacher", "tour"]) await load(`${A}crivo/${f}.js`); const d = document.createElement("div"); d.className = "lv-tour"; el.append(d); CrivoPortal.tour(d, {width: el.clientWidth < 560 ? 720 : 1180, lang: "en"}); }
+      else { if (!globalThis.Dash) await load(A + "dashboards.js"); play = dash(el, el.dataset.demo); if (seen && !reduce) play(true); } };
     new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); start(); }, {rootMargin: "700px 0px"}).observe(el);
     new IntersectionObserver(es => { const v = es.at(-1).isIntersecting; if (v === seen) return; seen = v; if (!reduce) play?.(v); }, {threshold: .25}).observe(el);
   });
