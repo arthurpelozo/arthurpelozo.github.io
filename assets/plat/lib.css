@@ -1,0 +1,35 @@
+/* Typefaces of the client platforms, all under the SIL Open Font License (texts in fonts/): Barlow for Fitesa and Figtree for Mercado Livre.
+   IBM Plex Sans Condensed, for Unilever, and Source Sans 3, for the Navy, are declared in their own stylesheets. */
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/figtree-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format("woff2")}
+/* Shared rules of the client platforms */
+.app.plat{max-width:none; line-height:1.4; font-size:.8125rem; position:relative; z-index:1}
+@media (min-width:1100px){ .prose .app.plat{width:min(64rem, calc(100vw - 425px))} }
+.app.plat *{box-sizing:border-box}
+.app.plat p, .app.plat li, .app.plat ul, .app.plat ol, .app.plat h4, .app.plat h5, .app.plat h6, .app.plat :where(dl, dt, dd, table){margin:0; padding:0; font-size:inherit; line-height:inherit; color:inherit; font-family:inherit; letter-spacing:0; text-transform:none; max-width:none}
+.app.plat ul, .app.plat ol{list-style:none}
+.app.plat :where(button, input, select, textarea){font:inherit; color:inherit; letter-spacing:0; margin:0}
+.app.plat :where(button){background:none; border:0; padding:0; cursor:pointer; text-align:left}
+.app.plat :where(table){border-collapse:collapse; width:100%; background:none; border:0; display:table}
+.app.plat :where(th, td){border:0; text-align:left; vertical-align:middle; background:none; font-size:inherit; width:auto; min-width:0}
+.app.plat :where(caption){text-align:left; caption-side:top}
+.app.plat .n{text-align:right; font-variant-numeric:tabular-nums}
+.app.plat .tw{overflow-x:auto; max-width:100%}
+.app.plat tr[data-a]{cursor:pointer}
+.app.plat svg{display:block; overflow:visible}
+.app.plat svg text.e{text-anchor:end} .app.plat svg text.m{text-anchor:middle}
+.app.plat :where(svg path){fill:none}
+.app.plat [data-pl]{width:100%; min-width:0; overflow:hidden}
+.app.plat .pf{display:inline-flex; align-items:center; justify-content:center; width:1.9rem; height:1.9rem; flex:none}
+.app.plat .hid{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.app.plat.is-full{position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; max-width:none; margin:0; border:0; border-radius:0; z-index:400; overflow:auto; font-size:.875rem}
+.app.plat :focus-visible{outline:2px solid currentColor; outline-offset:1px}
+.app.plat :where(input[type=range]){width:100%; min-width:0; accent-color:currentColor; background:none; height:1.4rem}
+
+/* Each platform opens in its light version; the switch above it turns on the dark one. */
+.app.plat{color-scheme:light} .app.plat.is-dark{color-scheme:dark}

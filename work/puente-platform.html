@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puente, the platform · Arthur Pelozo</title>
+<meta name="description" content="The Puente platform, for the person who reports a harm and for the organization that reviews it, with fictional cases and the real rules.">
+<link rel="canonical" href="https://arthurpelozo.github.io/work/puente-platform.html">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>body{margin:0;background:#f3f5f6}.top{font:400 .9rem/1.4 "IBM Plex Sans",system-ui,sans-serif;color:#37424f;padding:.55rem 1rem;background:#e3eaec}.top a{color:inherit;text-underline-offset:.2em}#platform{--h:calc(100vh - 2.4rem)}</style>
+</head>
+<body>
+<div class="top"><a href="puente.html">Back to the project</a></div>
+<div id="platform"></div>
+<script src="../assets/puente/data.js"></script><script src="../assets/puente/record.js"></script><script src="../assets/puente/cases.js"></script><script src="../assets/puente/platform.js"></script><script src="../assets/puente/public.js"></script><script src="../assets/puente/desk.js"></script>
+<script>const at = () => location.hash.slice(1), platform = PuentePlatform.mount(document.getElementById("platform"), {go: at()}); addEventListener("hashchange", () => platform.go(at()));</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+/* Nonwovens operations (Fitesa): one internal suite, two modules with the same shell.
+   Enterprise object pages: graphite shell bar, a hierarchy that filters every screen, white pages divided by rules instead of cards,
+   an object header with the key figures, dense zebra tables, one petrol accent. */
+.app.p-fit{--ink:#1B2127; --mut:#5A646E; --fai:#87919B; --lin:#D9DDE1; --lin2:#ECEEF0; --pap:#FFFFFF; --bg:#FFFFFF; --side:#EEF0F2; --hd:#F5F7F8; --zb:#F9FAFB; --top:#1E242A; --acc:#1F6470; --acc2:#E1EEEF; --bad:#B03A2E; --warn:#94600B; --good:#2E6B4A;
+  background:var(--bg); color:var(--ink); border:1px solid #B9C0C6; border-radius:0; container-type:inline-size; font-family:"Barlow","IBM Plex Sans",system-ui,sans-serif; font-size:.875rem; box-shadow:0 1px 2px rgba(20,28,36,.08)}
+.p-fit .k-top{display:flex; align-items:center; gap:.75rem; padding:.36rem .45rem .36rem .8rem; background:var(--top); color:#DCE1E6}
+.p-fit .k-mk{flex:none} .app.plat.p-fit .k-mk path{fill:none; stroke:#9DB7BC; stroke-width:1.1; stroke-linecap:round}
+.p-fit .k-top b{font-weight:600; letter-spacing:.02em; white-space:nowrap} .p-fit .k-mod{color:#9AA7B2; border-left:1px solid #3C4752; padding-left:.75rem}
+.p-fit .k-find{margin-left:auto; flex:0 1 15rem; min-width:6rem} .app.plat .k-find input{width:100%; background:#2A323A; border:1px solid #3C4752; border-radius:2px; color:#E7EBEE; padding:.22rem .55rem; font-size:.82rem}
+.app.plat .k-find input::placeholder{color:#7F8C97}
+.p-fit .k-when, .p-fit .k-who{color:#9AA7B2; white-space:nowrap; font-variant-numeric:tabular-nums} .app.plat.p-fit .pf{color:#9AA7B2; border-radius:2px} .app.plat.p-fit .pf:hover{background:#2A323A}
+.p-fit .k-tabs{display:flex; background:var(--pap); border-bottom:1px solid var(--lin); overflow-x:auto; scrollbar-width:none; padding-left:11.5rem}
+.app.plat .k-tabs button{flex:none; padding:.6rem 1.05rem .55rem; color:var(--mut); white-space:nowrap; letter-spacing:.01em}
+.app.plat .k-tabs button:hover{color:var(--ink)} .app.plat .k-tabs button.on{color:var(--acc); font-weight:600; box-shadow:inset 0 -3px 0 var(--acc)}
+.p-fit .k-tabs em{font-style:normal; font-size:.74rem; color:var(--mut); background:var(--lin2); border-radius:2px; padding:0 .3rem; margin-left:.15rem}
+.p-fit .k-body{display:grid; grid-template-columns:11.5rem minmax(0,1fr); min-height:39rem}
+.p-fit .k-tree{background:var(--side); border-right:1px solid var(--lin); padding:.6rem .4rem 1rem}
+.p-fit .k-tree > p{font-size:.72rem; color:var(--mut); padding:0 .45rem .4rem; letter-spacing:.04em}
+.app.plat .k-tree button{display:flex; align-items:center; gap:.35rem; width:100%; padding:.3rem .45rem; border-radius:2px; color:var(--ink)}
+.app.plat .k-tree button:hover{background:#E2E5E8} .app.plat .k-tree button.on{background:var(--pap); box-shadow:inset 2px 0 0 var(--acc); font-weight:600}
+.p-fit .k-tree li.l1 button{padding-left:1.2rem} .p-fit .k-tree li.l2 button{padding-left:2rem}
+.p-fit .k-tree i{width:.42rem; height:.42rem; border-right:1.5px solid var(--mut); border-bottom:1.5px solid var(--mut); transform:rotate(-45deg); flex:none; margin-right:.15rem} .p-fit .k-tree i.op{transform:rotate(45deg)}
+.p-fit .k-tree span{flex:1; min-width:0; line-height:1.25} .p-fit .k-tree small{display:block; font-weight:400; color:var(--mut); font-size:.74rem}
+.p-fit .k-tree em{font-style:normal; font-size:.72rem; font-weight:600; color:var(--warn); background:#F4E7CF; border-radius:2px; padding:0 .3rem}
+.p-fit .k-main{padding:0; min-width:0; display:flex; flex-direction:column; gap:0; background:var(--pap)}
+.p-fit .k-main > * + *{border-top:1px solid var(--lin)}
+.p-fit .k-foot{display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding:.35rem .8rem; border-top:1px solid var(--lin); background:var(--side); color:var(--fai); font-size:.76rem}
+/* object header, sections, key-value lists */
+.p-fit .k-fig{display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:0; background:var(--hd)}
+.p-fit .k-fig > div{padding:.75rem 1rem .8rem; border-right:1px solid var(--lin); min-width:0} .p-fit .k-fig > div:last-child{border-right:0}
+.p-fit .k-fig dt{color:var(--mut); font-size:.78rem} .p-fit .k-fig dd{font-size:1.6rem; font-weight:500; font-variant-numeric:tabular-nums; line-height:1.25; letter-spacing:-.01em}
+.p-fit .k-fig dd.nt{font-size:.75rem; font-weight:400; color:var(--fai); line-height:1.3; letter-spacing:0} .p-fit .k-fig .g dd.nt{color:var(--good)} .p-fit .k-fig .w dd.nt{color:var(--warn)} .p-fit .k-fig .bad dd.nt, .p-fit .k-fig .bad dd:not(.nt){color:var(--bad)}
+.p-fit .k-s{background:none; border:0; padding:.9rem 1.05rem 1.05rem; min-width:0}
+.app.plat .k-s h5{font-weight:600; font-size:.98rem; padding-bottom:.6rem; letter-spacing:.005em} .app.plat .k-s h5 span{font-weight:400; color:var(--mut); font-size:.82rem; margin-left:.55rem; padding-left:.55rem; border-left:1px solid var(--lin)}
+.app.plat .k-s h6{font-weight:600; font-size:.84rem; padding:.8rem 0 .3rem; color:var(--ink)}
+.p-fit .k-kv{display:grid; gap:0; border-top:1px solid var(--lin2); margin-top:.5rem !important} .p-fit .k-kv > div{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr); gap:.6rem; padding:.3rem 0; border-bottom:1px solid var(--lin2)}
+.p-fit .k-kv dt{color:var(--mut)} .p-fit .k-kv dd{min-width:0}
+.p-fit .k-insp{background:#F6F8F8}
+.p-fit .k-insp .k-fig{grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--lin); border-bottom:1px solid var(--lin); margin:.45rem 0 .55rem; background:none}
+.p-fit .k-insp .k-fig > div{padding:.4rem .5rem .45rem 0; border-right:0} .p-fit .k-insp .k-fig dd{font-size:1.15rem} .p-fit .k-insp .k-fig dt{font-size:.74rem; line-height:1.25} .p-fit .k-insp .k-fig dd.nt{font-size:.72rem; font-weight:400}
+.p-fit .k-ih{display:flex; align-items:flex-start; gap:.6rem} .p-fit .k-ih > div{flex:1; min-width:0} .p-fit .k-ih b{display:block; font-size:1.1rem; font-weight:600} .p-fit .k-ih span{color:var(--mut); font-size:.8rem}
+/* layout */
+.p-fit .k-two{display:grid; grid-template-columns:minmax(0,1.75fr) minmax(0,1fr); gap:0; align-items:stretch} .p-fit .k-two > * + *{border-left:1px solid var(--lin)} .p-fit .k-two.b{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.p-fit .k-col{display:flex; flex-direction:column; gap:0; min-width:0} .p-fit .k-col > * + *{border-top:1px solid var(--lin)}
+.p-fit .k-bar2{display:flex; align-items:center; gap:.8rem; flex-wrap:wrap}
+/* tables */
+.app.plat .k-t th{font-weight:600; color:var(--mut); font-size:.75rem; padding:.34rem .4rem; background:#F1F3F5; border-top:1px solid var(--lin); border-bottom:1px solid var(--lin); white-space:nowrap}
+.app.plat .k-t th button{color:inherit; font-weight:inherit; white-space:nowrap} .app.plat .k-t th button:hover{color:var(--acc)} .app.plat .k-t th[aria-sort] button{color:var(--ink); font-weight:600}
+.app.plat .k-t th.n button{text-align:right}
+.app.plat .k-t td{padding:.34rem .4rem; border-bottom:1px solid var(--lin2); white-space:nowrap; vertical-align:middle} .app.plat .k-t tbody tr:nth-child(even) td{background:var(--zb)}
+.app.plat .k-t th:first-child, .app.plat .k-t td:first-child{padding-left:.5rem} .app.plat .k-t tr:last-child td{border-bottom:0}
+.app.plat .k-t tbody tr[data-a]:hover td{background:#EEF4F4} .app.plat .k-t tbody tr.on td{background:var(--acc2); box-shadow:inset 0 -1px 0 #B7D2D5} .app.plat .k-t tr.dim td{color:var(--fai)}
+.p-fit .k-t b{font-weight:600} .p-fit .k-t b.bad{color:var(--bad)} .p-fit .k-t b.warn{color:var(--warn)} .p-fit .k-t b.good{color:var(--good)} .p-fit .k-t small{display:block; color:var(--fai); font-size:.74rem}
+.app.plat .k-t td:last-child{white-space:normal} .p-fit .k-t .k-bar{width:3.2rem} .app.plat .k-t[data-g=calls] td:nth-child(4){white-space:normal; min-width:8.5rem}
+.p-fit .k-t input[type=checkbox]{accent-color:var(--acc); width:.95rem; height:.95rem}
+.p-fit .k-none{color:var(--mut); padding:.6rem .1rem !important}
+.p-fit .k-p{display:inline-block; padding:.04rem .42rem; border-radius:2px; background:var(--lin2); color:var(--mut); font-size:.76rem; white-space:nowrap}
+.p-fit .k-p.g{background:#E5F0E9; color:var(--good)} .p-fit .k-p.w{background:#F6EAD4; color:var(--warn)}
+.p-fit .k-dim{color:var(--fai)}
+.p-fit .k-bar{display:inline-block; width:6.5rem; height:.5rem; background:var(--lin2); border-radius:1px; overflow:hidden; vertical-align:middle} .p-fit .k-bar i{display:block; height:100%; background:#5F6E7A} .p-fit .k-bar.w i{background:#C78A2C}
+/* controls */
+.app.plat .k-b{border:1px solid #AEB6BD; background:var(--pap); border-radius:2px; padding:.28rem .75rem; white-space:nowrap; color:var(--ink); font-weight:500}
+.app.plat .k-b:hover{border-color:var(--acc); color:var(--acc)} .app.plat .k-b.pri{background:var(--acc); border-color:var(--acc); color:#fff} .app.plat .k-b.pri:hover{background:#174E58; color:#fff}
+.app.plat .k-b.on{background:var(--acc2); border-color:var(--acc); color:var(--acc)} .app.plat .k-b:disabled{opacity:.55; cursor:default}
+.p-fit .k-bs{display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.55rem}
+.p-fit .k-seg{display:inline-flex; border:1px solid #AEB6BD; border-radius:2px; overflow:hidden; background:var(--pap); flex:none}
+.app.plat .k-seg button{padding:.24rem .65rem; color:var(--mut); border-right:1px solid #D3D8DC; white-space:nowrap} .p-fit .k-seg button:last-child{border-right:0} .app.plat .k-seg button.on{background:var(--acc); color:#fff}
+.p-fit .k-ta{width:100%; border:1px solid var(--lin); border-radius:3px; padding:.45rem .6rem; background:#FBFBFC; resize:vertical; margin-top:.5rem}
+.app.plat .k-n{color:var(--mut); padding-top:.35rem !important; max-width:68ch !important}
+.p-fit .k-load > div{display:grid; grid-template-columns:7rem minmax(0,1fr) 3rem; gap:.6rem; align-items:center; padding:.3rem 0; border-bottom:1px solid var(--lin2)} .p-fit .k-load .k-bar{width:100%} .p-fit .k-load b{text-align:right; font-weight:600; font-variant-numeric:tabular-nums}
+.p-fit .k-list li{padding:.3rem 0 .3rem .9rem; border-bottom:1px solid var(--lin2); color:var(--mut); position:relative} .p-fit .k-list li::before{content:""; position:absolute; left:0; top:.72rem; width:.35rem; height:.35rem; background:var(--fai)}
+/* charts */
+.p-fit .k-pl{height:12.5rem} .p-fit .k-pl.sm{height:9.5rem} .p-fit .k-pl.md{height:11rem} .p-fit .k-pl.dr{height:8.5rem}
+.p-fit svg text{font-family:"Barlow","IBM Plex Sans",system-ui,sans-serif; fill:var(--ink); font-size:11.5px} .p-fit svg .ax{fill:var(--mut); font-size:11px}
+.p-fit svg .gr{stroke:#ECEEF0} .p-fit svg .bl{stroke:#C9CED3} .p-fit svg .ln{stroke:var(--acc); stroke-width:1.9; stroke-linejoin:round} .app.plat svg path.fa{fill:var(--acc); opacity:.1}
+.p-fit svg .b0{fill:#B9C2CA} .p-fit svg .b1{fill:#5F6E7A} .p-fit svg .b2{fill:var(--acc)} .p-fit svg .bad, .p-fit svg .neg{fill:#B85A4A}
+.p-fit svg .now{stroke:var(--ink); stroke-width:1.1; stroke-dasharray:3 3} .p-fit svg .opt{stroke:var(--acc); stroke-width:1.1; stroke-dasharray:6 3} .p-fit svg .win{fill:var(--acc); opacity:.08}
+.p-fit svg .lim{stroke:var(--bad); stroke-width:1; stroke-dasharray:5 4} .p-fit svg .mid{stroke:#B5BDC4; stroke-width:1; stroke-dasharray:3 3} .p-fit svg .dot{fill:var(--ink)}
+.p-fit.is-full{display:flex; flex-direction:column} .p-fit.is-full .k-body{flex:1} .p-fit.is-full .k-s{padding:1.1rem 1.4rem 1.2rem} .p-fit.is-full .k-pl{height:min(20rem,30vh)}
+@media (max-width:1250px){ .p-fit .k-body{grid-template-columns:10.5rem minmax(0,1fr)} .p-fit .k-tabs{padding-left:10.5rem} .p-fit .k-two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)} .p-fit .k-fig dd{font-size:1.2rem} .p-fit .k-who{display:none} }
+@media (max-width:980px){ .p-fit .k-body{grid-template-columns:minmax(0,1fr)} .p-fit .k-tabs{padding-left:0} .p-fit .k-tree{border-right:0; border-bottom:1px solid var(--lin); overflow-x:auto} .p-fit .k-tree ul{display:flex; gap:.25rem} .p-fit .k-tree li{flex:none} .app.plat .k-tree button{width:auto; white-space:nowrap} .p-fit .k-tree small{display:none} .p-fit .k-tree li.l1 button, .p-fit .k-tree li.l2 button{padding-left:.45rem} .p-fit .k-tree i{display:none}
+ .p-fit .k-two, .p-fit .k-two.b{grid-template-columns:minmax(0,1fr)} .p-fit .k-two > * + *{border-left:0; border-top:1px solid var(--lin)} }
+@media (max-width:640px){ .p-fit .k-top{flex-wrap:wrap; row-gap:.3rem} .p-fit .k-find{order:5; flex:1 1 100%; margin-left:0} .p-fit .k-mod, .p-fit .k-when{display:none} .p-fit .k-s{padding:.75rem .7rem .85rem} .p-fit .k-insp .k-fig{grid-template-columns:1fr 1fr} .p-fit .k-fig{grid-template-columns:1fr 1fr} .p-fit .k-fig > div{border-bottom:1px solid var(--lin2)} }
+/* dark version, chosen with the switch above the interface */
+ .app.p-fit.is-dark.is-dark{--ink:#DCE1E5; --mut:#9BA6AF; --fai:#7D8892; --lin:#2C343C; --lin2:#232A31; --pap:#171C21; --bg:#171C21; --side:#13181C; --hd:#1B2126; --zb:#1A1F24; --top:#0B0E11; --acc:#4FA3AF; --acc2:#16292D; --bad:#E06A5C; --warn:#DCA54E; --good:#5DBB8A; border-color:#2C343C}
+ .app.plat.is-dark.is-dark .k-tree button:hover{background:#1D2329} .p-fit.is-dark.is-dark .k-tree em{background:#3A2F1A}
+ .app.plat.p-fit.is-dark.is-dark .k-b{background:#1D2329; border-color:#3A434C; color:var(--ink)} .app.plat.p-fit.is-dark.is-dark .k-b.pri, .app.plat.p-fit.is-dark.is-dark .k-seg button.on{background:#2A7A86; border-color:#2A7A86; color:#fff}
+ .p-fit.is-dark.is-dark .k-seg{background:#1D2329; border-color:#3A434C} .app.plat.p-fit.is-dark.is-dark .k-seg button{border-color:#3A434C}
+ .app.plat.p-fit.is-dark.is-dark .k-t tbody tr[data-a]:hover td{background:#1F292E} .app.plat.is-dark.is-dark .k-t th{background:#1D2328} .p-fit.is-dark.is-dark .k-insp{background:#1A2025} .app.plat.is-dark.is-dark .k-tree button:hover{background:#1D2329} .p-fit.is-dark.is-dark .k-p.g{background:#173022} .p-fit.is-dark.is-dark .k-p.w{background:#33291A} .p-fit.is-dark.is-dark .k-ta{background:#14191E}
+ .p-fit.is-dark.is-dark svg .gr{stroke:#232A31} .p-fit.is-dark.is-dark svg .bl{stroke:#3A434C} .p-fit.is-dark.is-dark svg .b0{fill:#36414B} .p-fit.is-dark.is-dark svg .b1{fill:#71808C} .p-fit.is-dark.is-dark .k-bar i{background:#71808C} .p-fit.is-dark.is-dark svg .mid{stroke:#4A5560} 
+/* the width the platform actually has, whatever the page around it */
+@container (max-width:880px){ .p-fit .k-body{grid-template-columns:minmax(0,1fr)} .p-fit .k-tabs{padding-left:0} .p-fit .k-tree{border-right:0; border-bottom:1px solid var(--lin); overflow-x:auto; padding:.45rem .4rem} .p-fit .k-tree > p{display:none} .p-fit .k-tree ul{display:flex; gap:.25rem} .p-fit .k-tree li{flex:none} .app.plat .k-tree button{width:auto; white-space:nowrap} .p-fit .k-tree small{display:none} .p-fit .k-tree li.l1 button, .p-fit .k-tree li.l2 button{padding-left:.45rem} .p-fit .k-tree i{display:none} }
+@container (max-width:760px){ .p-fit .k-two, .p-fit .k-two.b{grid-template-columns:minmax(0,1fr)} .p-fit .k-two > * + *{border-left:0; border-top:1px solid var(--lin)} }
+@container (max-width:600px){ .p-fit .k-seg{flex-wrap:wrap; max-width:100%} .p-fit .k-bar2{min-width:0} }

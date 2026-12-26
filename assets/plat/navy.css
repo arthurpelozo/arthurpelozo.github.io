@@ -1,0 +1,105 @@
+/* Brazilian Navy, landing decision support: an engineering tool used beside the flight deck.
+   Light and sober: the inputs in a panel on the left, document tabs, the answer first, figures in white panes, a status bar.
+   Muted colours, with green and red kept for the starboard and port sides and for what is within or beyond a limit. */
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2")}
+.app.p-nav{--ink:#1A2D42; --mut:#58687A; --fai:#8594A4; --lin:#C9D3DD; --lin2:#E6EBF0; --pan:#FFFFFF; --side:#F3F6F9; --main:#F7F9FB; --tab:#E3E9EF; --top:#FFFFFF;
+  --acc:#2F5E8E; --acc2:#244B73; --accb:#E5EDF6; --ok:#33745A; --okb:#E8F3ED; --warn:#9A6A1E; --wb:#F6EEDF; --bad:#A3443A; --bb:#F7E7E4; --trk:#E4EAF0; --bar:#5A7FA8;
+  background:var(--main); color:var(--ink); border:1px solid #B9C5D1; border-radius:4px; overflow:hidden; container-type:inline-size; font-family:"Source Sans 3","IBM Plex Sans",system-ui,sans-serif; font-size:.875rem; box-shadow:0 1px 3px rgba(26,45,66,.08)}
+/* header */
+.p-nav .n-top{display:flex; align-items:center; gap:1.1rem; padding:.5rem .55rem .5rem .95rem; background:var(--top); border-bottom:1px solid var(--lin); flex-wrap:wrap; row-gap:.35rem}
+.p-nav .n-ttl b{display:block; font-weight:700; font-size:1rem; line-height:1.2} .p-nav .n-ttl span{color:var(--mut); font-size:.8rem}
+.p-nav .n-ro{display:flex; margin-left:auto !important; border:1px solid var(--lin2); border-radius:3px; background:#FAFBFC}
+.p-nav .n-ro > div{padding:.18rem .7rem .2rem; border-right:1px solid var(--lin2)} .p-nav .n-ro > div:last-child{border-right:0}
+.p-nav .n-ro dt{color:var(--fai); font-size:.7rem; line-height:1.2} .p-nav .n-ro dd{font-weight:600; font-variant-numeric:tabular-nums; line-height:1.25}
+.p-nav .n-st{display:inline-flex; align-items:center; gap:.4rem; padding:.22rem .65rem; border-radius:3px; font-weight:600; font-size:.82rem; white-space:nowrap}
+.p-nav .n-st i{width:.5rem; height:.5rem; border-radius:50%; background:currentColor} .p-nav .n-st.ok{background:var(--okb); color:var(--ok)} .p-nav .n-st.no{background:var(--bb); color:var(--bad)}
+.p-nav .n-clk{font-variant-numeric:tabular-nums; font-weight:600; color:var(--mut)}
+.app.plat.p-nav .pf{color:var(--mut); border-radius:3px} .app.plat.p-nav .pf:hover{background:var(--tab)}
+/* body: inputs on the left, the work on the right */
+.p-nav .n-body{display:grid; grid-template-columns:15rem minmax(0,1fr); min-height:41rem}
+.p-nav .n-side{background:var(--side); border-right:1px solid var(--lin); padding:.85rem .9rem 1rem; min-width:0}
+.app.plat .n-side h5{font-weight:700; font-size:.92rem} .app.plat .n-hint{color:var(--mut); font-size:.78rem; padding:.1rem 0 .55rem}
+.p-nav .n-fields{display:grid; gap:0}
+.p-nav .n-fields label{display:block; min-width:0; padding:.5rem 0 .3rem; border-top:1px solid var(--lin2)} .p-nav .n-fields > label > span:first-child{display:block; color:var(--mut); font-size:.78rem}
+.p-nav .n-num{display:flex; align-items:center; gap:.35rem; margin-top:.1rem}
+.app.plat .n-num button{width:1.6rem; height:1.6rem; border:1px solid #AEBBC8; border-radius:3px; background:var(--pan); text-align:center; line-height:1.4rem; color:var(--ink); flex:none; font-weight:600}
+.app.plat .n-num button:hover{border-color:var(--acc); color:var(--acc)}
+.p-nav .n-num output{flex:1; font-size:1.05rem; font-weight:600; font-variant-numeric:tabular-nums; text-align:center} .p-nav .n-num em{font-style:normal; color:var(--mut); font-size:.78rem; margin-left:.25rem; font-weight:400}
+.app.plat.p-nav input[type=range]{accent-color:var(--acc); height:1.3rem}
+.p-nav .n-pre{display:flex; flex-direction:column; gap:.35rem; border-top:1px solid var(--lin); margin-top:.5rem; padding-top:.7rem} .p-nav .n-pre > span{color:var(--mut); font-size:.78rem}
+.app.plat .n-pre .n-b{text-align:left}
+.p-nav .n-work{min-width:0; display:flex; flex-direction:column}
+/* document tabs */
+.p-nav .n-tabs{display:flex; gap:3px; padding:.55rem .9rem 0; background:var(--tab); border-bottom:1px solid var(--lin); overflow-x:auto; scrollbar-width:none}
+.app.plat .n-tabs button{flex:none; padding:.38rem 1rem .42rem; border:1px solid var(--lin); border-bottom:0; border-radius:4px 4px 0 0; background:#EDF1F5; color:var(--mut); white-space:nowrap; margin-bottom:-1px}
+.app.plat .n-tabs button:hover{color:var(--ink); background:#F3F6F9} .app.plat .n-tabs button.on{background:var(--main); color:var(--ink); font-weight:600; border-bottom:1px solid var(--main)}
+.p-nav .n-main{padding:.9rem .95rem 1.05rem; display:flex; flex-direction:column; gap:.85rem; flex:1}
+/* the answer */
+.p-nav .n-res{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1.35fr) minmax(0,1fr); gap:1.1rem; align-items:start; background:var(--pan); border:1px solid var(--lin); border-left:4px solid var(--ok); border-radius:3px; padding:.8rem .95rem .9rem}
+.p-nav .n-res.no{border-left-color:var(--bad)}
+.app.plat .n-verdict h5{color:var(--mut); font-weight:600; font-size:.78rem} .p-nav .n-verdict > b{display:block; font-size:1.25rem; font-weight:700; color:var(--ok); line-height:1.25; margin-top:.05rem} .p-nav .n-res.no .n-verdict > b{color:var(--bad)}
+.p-nav .n-verdict small{display:block; color:var(--mut); font-size:.8rem; margin-top:.2rem}
+.p-nav .n-rec{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; border:1px solid var(--lin2); border-radius:3px}
+.p-nav .n-rec > div{padding:.4rem .7rem .45rem; min-width:0} .p-nav .n-rec > div:nth-child(odd){border-right:1px solid var(--lin2)} .p-nav .n-rec > div:nth-child(-n+2){border-bottom:1px solid var(--lin2)}
+.p-nav .n-rec dt{color:var(--mut); font-size:.76rem; line-height:1.25} .p-nav .n-rec dd{font-size:1.45rem; font-weight:600; font-variant-numeric:tabular-nums; line-height:1.3} .p-nav .n-rec em{font-style:normal; color:var(--mut); font-size:.8rem; margin-left:.25rem; font-weight:400}
+.app.plat .n-wd{padding-top:.2rem !important}
+.p-nav .n-why{margin:.35rem 0 0 !important} .p-nav .n-why li{padding:.12rem 0 .12rem .85rem; position:relative; color:var(--bad); font-size:.84rem} .p-nav .n-why li::before{content:""; position:absolute; left:0; top:.55rem; width:.38rem; height:.38rem; background:var(--bad)}
+.p-nav .n-gs{min-width:0} .p-nav .n-gs .n-g:first-child{border-top:0; margin-top:0; padding-top:0}
+.p-nav .n-bs{display:flex; gap:.5rem; margin-top:.7rem; flex-wrap:wrap}
+/* panes */
+.p-nav .n-grid{display:grid; gap:.85rem; align-items:start} .p-nav .n-grid.a, .p-nav .n-grid.b{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.p-nav .n-p{background:var(--pan); border:1px solid var(--lin); border-radius:3px; padding:0 .85rem .85rem; min-width:0}
+.app.plat .n-p h5{margin:0 -.85rem .7rem; padding:.45rem .85rem; background:#F4F7FA; border-bottom:1px solid var(--lin2); border-radius:3px 3px 0 0; font-weight:600; font-size:.86rem}
+.app.plat .n-p h5 span{font-weight:400; color:var(--mut); margin-left:.4rem; font-size:.8rem}
+.p-nav .n-pl{height:11rem} .p-nav .n-pl.tall{height:15rem}
+.p-nav .n-env{display:flex; gap:1.3rem; flex-wrap:wrap; border-top:1px solid var(--lin2); padding-top:.5rem; margin-top:.5rem} .p-nav .n-env span{color:var(--mut); font-size:.8rem}
+.p-nav .n-env b{display:block; font-size:1.1rem; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums} .p-nav .n-env b.bad{color:var(--bad)}
+.p-nav .n-ei{display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:.6rem; align-items:center; border-top:1px solid var(--lin2); padding-top:.55rem; margin-top:.5rem; color:var(--mut); font-size:.82rem}
+.p-nav .n-ei b{color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; font-size:.95rem} .p-nav .n-ei em{font-style:normal} .p-nav .n-ei .n-tk{min-width:0}
+/* bar against its limit */
+.p-nav .n-tk{position:relative; display:block; height:.45rem; background:var(--trk); border-radius:2px; overflow:visible; min-width:3.2rem}
+.p-nav .n-tk i{display:block; height:100%; background:var(--bar); border-radius:2px} .p-nav .n-tk i.ok{background:var(--ok)} .p-nav .n-tk i.warn{background:#C08A32} .p-nav .n-tk i.bad{background:var(--bad)}
+.p-nav .n-tk u{position:absolute; top:-.2rem; bottom:-.2rem; width:2px; background:var(--ink); opacity:.7} .p-nav .n-tk.big{height:.6rem}
+.p-nav .n-g{display:grid; grid-template-columns:auto 1fr; gap:.1rem .6rem; align-items:baseline; border-top:1px solid var(--lin2); padding-top:.45rem; margin-top:.45rem}
+.p-nav .n-g span:first-child{color:var(--mut); font-size:.8rem} .p-nav .n-g b{font-size:1.05rem; font-weight:600; font-variant-numeric:tabular-nums; text-align:right} .p-nav .n-g em{font-style:normal; color:var(--mut); font-size:.78rem; margin-left:.2rem}
+.p-nav .n-g .n-tk{grid-column:1/-1; margin-top:.25rem} .p-nav .n-g small{grid-column:1/-1; color:var(--fai); font-size:.74rem} .p-nav .n-g.bad b{color:var(--bad)} .p-nav .n-g.warn b{color:var(--warn)}
+/* tables */
+.app.plat .n-t th{font-weight:600; color:var(--mut); font-size:.76rem; padding:.3rem .5rem; border-bottom:1px solid var(--lin); white-space:nowrap}
+.app.plat .n-t td{padding:.34rem .5rem; border-bottom:1px solid var(--lin2); white-space:nowrap; font-variant-numeric:tabular-nums}
+.app.plat .n-t th:first-child, .app.plat .n-t td:first-child{padding-left:0} .app.plat .n-t tr:last-child td{border-bottom:0}
+.app.plat .n-t tr.bad td{color:var(--bad)} .app.plat .n-t tr.good td:last-child{color:var(--ok); font-weight:600} .app.plat .n-t tr.on td{background:var(--accb); font-weight:600}
+.app.plat .n-t.kv th{display:none} .app.plat .n-t.kv td:first-child{color:var(--mut); width:45%; white-space:normal; font-variant-numeric:normal}
+/* buttons */
+.app.plat .n-b{border:1px solid #AEBBC8; background:var(--pan); padding:.32rem .85rem; border-radius:3px; color:var(--ink); white-space:nowrap; font-weight:600}
+.app.plat .n-b:hover{border-color:var(--acc); color:var(--acc)} .app.plat .n-b.pri{background:var(--acc); border-color:var(--acc); color:#fff} .app.plat .n-b.pri:hover{background:var(--acc2); color:#fff}
+.app.plat .n-b.on{background:var(--accb); border-color:var(--acc); color:var(--acc)} .app.plat .n-b.sm{padding:.24rem .6rem; font-size:.8rem; font-weight:500} .app.plat .n-b:disabled{opacity:.45; cursor:default} .app.plat .n-b.pri:disabled:hover{background:var(--acc)}
+.p-nav .n-steps li{display:grid; grid-template-columns:7.5rem minmax(0,1fr); gap:.7rem; padding:.4rem 0; border-bottom:1px solid var(--lin2)} .p-nav .n-steps li:last-child{border:0} .p-nav .n-steps b{font-weight:600} .p-nav .n-steps span{color:var(--mut)}
+.p-nav .n-log li{display:grid; grid-template-columns:5.2rem 1fr; gap:.4rem; padding:.3rem 0; border-bottom:1px solid var(--lin2)} .p-nav .n-log b{font-weight:600; font-variant-numeric:tabular-nums; color:var(--mut)}
+.app.plat .n-n{color:var(--mut); padding-top:.45rem !important; max-width:68ch !important}
+.p-nav .n-cfg{display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:.55rem}
+/* status bar */
+.p-nav .n-foot{display:flex; flex-wrap:wrap; gap:.2rem 0; padding:.3rem .9rem; background:var(--tab); border-top:1px solid var(--lin); color:var(--mut); font-size:.76rem}
+.p-nav .n-foot > span{padding:0 .75rem; border-left:1px solid var(--lin)} .p-nav .n-foot > span:first-child{padding-left:0; border-left:0} .p-nav .n-foot .n-dis{margin-left:auto; border-left:0; padding-right:0; color:var(--fai)}
+/* charts */
+.p-nav svg text{font-family:"Source Sans 3","IBM Plex Sans",system-ui,sans-serif; fill:var(--ink); font-size:11.5px} .p-nav svg .ax{fill:var(--mut); font-size:11px} .p-nav svg .ax.dim{fill:var(--fai)} .p-nav svg .vl{font-weight:600; font-size:12.5px}
+.p-nav svg .gr{stroke:#E4E9EE} .p-nav svg .ring{fill:none; stroke:#D6DEE6} .p-nav svg .bl{stroke:#B9C5D1} .p-nav svg .bgr{fill:#EFF3F6; fill-opacity:.55}
+.app.plat.p-nav svg path.env{fill:var(--ok); fill-opacity:.1; stroke:var(--ok); stroke-width:1.5} .p-nav svg .vec{stroke:var(--ink); stroke-width:1.8} .p-nav svg .vec.bad{stroke:var(--bad)} .p-nav svg .tip{fill:var(--ink)} .p-nav svg .tip.bad{fill:var(--bad)}
+.p-nav svg .tr{stroke:var(--ink); stroke-width:1.4; fill:none} .p-nav svg .fc{stroke:var(--acc); stroke-width:1.3; stroke-dasharray:4 3; fill:none} .p-nav svg .lim{stroke:var(--bad); stroke-width:1; stroke-dasharray:3 3} .p-nav svg .nowl{stroke:var(--mut); stroke-width:1}
+.p-nav svg .quiet{fill:var(--ok); opacity:.12} .p-nav svg .quietl{stroke:var(--ok); stroke-width:1; stroke-dasharray:3 3} .app.plat.p-nav svg path.fillb{fill:var(--acc); opacity:.12}
+.p-nav.is-full{display:flex; flex-direction:column; border-radius:0} .p-nav.is-full .n-body{flex:1} .p-nav.is-full .n-main{padding:1.1rem 1.4rem} .p-nav.is-full .n-pl.tall{height:min(22rem,34vh)}
+/* the width the platform actually has */
+@container (max-width:980px){ .p-nav .n-res{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)} .p-nav .n-gs{grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:1.2rem} .p-nav .n-gs .n-g{border-top:0; margin-top:0; padding-top:0} .p-nav .n-ro dt{display:none} }
+@container (max-width:880px){ .p-nav .n-body{grid-template-columns:minmax(0,1fr)} .p-nav .n-side{border-right:0; border-bottom:1px solid var(--lin)} .p-nav .n-fields{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); column-gap:1.1rem}
+ .p-nav .n-pre{flex-direction:row; flex-wrap:wrap; align-items:center} .p-nav .n-pre > span{width:100%} }
+@container (max-width:760px){ .p-nav .n-res{grid-template-columns:minmax(0,1fr)}
+ .p-nav .n-grid.a, .p-nav .n-grid.b{grid-template-columns:minmax(0,1fr)} .p-nav .n-ro{display:none} .p-nav .n-body{min-height:0} }
+@container (max-width:520px){ .p-nav .n-fields{grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:.8rem} .p-nav .n-ttl{flex:1 1 100%} .app.plat.p-nav .pf{margin-left:auto} .p-nav .n-gs{grid-template-columns:1fr} .p-nav .n-gs .n-g + .n-g{border-top:1px solid var(--lin2); padding-top:.45rem} .p-nav .n-main{padding:.7rem} .p-nav .n-foot .n-dis{margin-left:0} .p-nav .n-clk{display:none} }
+
+/* dark version, chosen with the switch above the interface */
+ .app.p-nav.is-dark.is-dark{--ink:#DCE4EB; --mut:#97A6B5; --fai:#718091; --lin:#2C3845; --lin2:#232E39; --pan:#1A222B; --side:#161D25; --main:#141B22; --tab:#1C252F; --top:#1A222B;
+  --acc:#6F9DD2; --acc2:#8AB1DE; --accb:#1E2D3E; --ok:#62B08D; --okb:#16291F; --warn:#D3A253; --wb:#2D2416; --bad:#DA7B70; --bb:#30201E; --trk:#26313C; --bar:#7C9EC4; border-color:#2C3845}
+ .p-nav.is-dark.is-dark .n-ro{background:#161D25} .app.plat.is-dark.is-dark .n-p h5{background:#1E2731} .app.plat.is-dark.is-dark .n-tabs button{background:#19212A} .app.plat.is-dark.is-dark .n-tabs button:hover{background:#1F2832}
+ .app.plat.is-dark.is-dark .n-num button, .app.plat.is-dark.is-dark .n-b{border-color:#3A4856} .app.plat.is-dark.is-dark .n-b.pri{color:#0F151B} .app.plat.is-dark.is-dark .n-b.pri:hover{color:#0F151B}
+ .p-nav.is-dark.is-dark svg .gr{stroke:#243039} .p-nav.is-dark.is-dark svg .ring{stroke:#2C3845} .p-nav.is-dark.is-dark svg .bl{stroke:#3A4856} .p-nav.is-dark.is-dark svg .bgr{fill:#1E2731; fill-opacity:.55} 

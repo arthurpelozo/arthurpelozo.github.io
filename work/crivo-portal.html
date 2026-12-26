@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crivo, the school platform · Arthur Pelozo</title>
+<meta name="description" content="The Crivo writing platform, for the student and for the teacher, with a fictional class and a real reading of the draft.">
+<link rel="canonical" href="https://arthurpelozo.github.io/work/crivo-portal.html">
+<style>body{margin:0;background:#f4f5f7}.top{font:400 .9rem/1.4 system-ui,sans-serif;color:#37424f;padding:.55rem 1rem;background:#e9edf2}.top a{color:inherit;text-underline-offset:.2em}#portal{--h:calc(100vh - 2.4rem)}</style>
+</head>
+<body>
+<div class="top"><a href="crivo.html">Back to the project</a></div>
+<div id="portal"></div>
+<script src="../assets/crivo/rules.js"></script><script src="../assets/crivo/engine.js"></script><script src="../assets/crivo/data.js"></script><script src="../assets/crivo/content.js"></script><script src="../assets/crivo/portal.js"></script><script src="../assets/crivo/student.js"></script><script src="../assets/crivo/teacher.js"></script>
+<script>CrivoPortal.mount(document.getElementById("portal"), {lang: new URLSearchParams(location.search).get("lang") || "en"});</script>
+</body>
+</html>
